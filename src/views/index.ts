@@ -1,0 +1,9 @@
+export { default as AboutView } from "./AboutView";
+export { default as HomeView } from "./HomeView";
+export { default as MenView } from "./MenView";
+export { default as BrowseView } from "./BrowseView";
+export { default as SingleProductView } from "./SingleProductView";
+export { default as WomenView } from "./WomenView";
+export { default as LoginView } from "./LoginView";
+export { default as ShoppingCartView } from "./ShoppingCartView";
+export { default as SalesDashboardView } from "./SalesDashboardView";

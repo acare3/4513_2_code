@@ -1,0 +1,22 @@
+#!/usr/bin/env node
+const { spawn } = require('node:child_process');
+
+const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const mode = process.argv.includes('--build') ? 'build' : 'dev';
+
+const friendlyAction = mode === 'build' ? 'Building production assets' : 'Starting Vite dev server';
+console.log(`\n[run_server] ${friendlyAction} using React + TypeScript + Tailwind...\n`);
+
+const child = spawn(npmCommand, ['run', mode], {
+  stdio: 'inherit',
+  env: process.env,
+});
+
+child.on('close', (code) => {
+  if (code === 0) {
+    console.log(`\n[run_server] ${mode === 'build' ? 'Build completed successfully.' : 'Dev server exited cleanly.'}`);
+  } else {
+    console.error(`\n[run_server] Process exited with code ${code}.`);
+  }
+  process.exit(code ?? 0);
+});
